@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunny's Grammar Quest: Personal Relationships</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-purple: #f3eafa;
+            --card-purple: #ffffff;
+            --primary-purple: #9b6bc0;
+            --accent-pink: #ffb7b2;
+            --text-dark: #4a3b5c;
+            --success-green: #a8e6cf;
+            --error-pink: #ff8b94;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-purple);
+            /* Soft Purple Polka Dot Background */
+            background-image: radial-gradient(#d8bfe9 15%, transparent 16%), radial-gradient(#d8bfe9 15%, transparent 16%);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: var(--card-purple);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 28px;
+            box-shadow: 0 14px 35px rgba(155, 107, 192, 0.25);
+            border: 5px solid #e1ccee;
+            padding: 30px;
+            position: relative;
+        }
+
+        /* 3D Cute Rabbit Mascot Box */
+        .rabbit-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+            background: linear-gradient(145deg, #fbf7ff, #f1e4fc);
+            padding: 14px 18px;
+            border-radius: 20px;
+            border: 2px dashed var(--primary-purple);
+            box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.8);
+        }
+
+        /* 3D CSS Bunny Avatar */
+        .bunny-3d {
+            position: relative;
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
+            animation: floatBunny 2.5s infinite ease-in-out;
+        }
+
+        .bunny-ear {
+            position: absolute;
+            width: 14px;
+            height: 28px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #e6d5f5);
+            border-radius: 50% 50% 20% 20%;
+            top: -10px;
+            box-shadow: 0 3px 6px rgba(130, 80, 170, 0.2);
+        }
+
+        .bunny-ear.left { left: 10px; transform: rotate(-12deg); }
+        .bunny-ear.right { right: 10px; transform: rotate(12deg); }
+
+        .bunny-ear::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 18px;
+            background: #ffc8dd;
+            border-radius: 50%;
+            top: 5px;
+            left: 4px;
+        }
+
+        .bunny-head {
+            position: absolute;
+            width: 48px;
+            height: 42px;
+            background: radial-gradient(circle at 35% 25%, #ffffff, #ebd9fa 80%, #d4b5ee);
+            border-radius: 50% 50% 45% 45%;
+            bottom: 2px;
+            left: 4px;
+            box-shadow: 0 6px 12px rgba(130, 80, 170, 0.25), inset 0 -4px 6px rgba(155, 107, 192, 0.2);
+        }
+
+        .bunny-eye {
+            position: absolute;
+            width: 6px;
+            height: 7px;
+            background: #3d2c4d;
+            border-radius: 50%;
+            top: 17px;
+        }
+        .bunny-eye.left { left: 12px; }
+        .bunny-eye.right { right: 12px; }
+
+        .bunny-eye::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ffffff;
+            border-radius: 50%;
+            top: 1px;
+            left: 1px;
+        }
+
+        .bunny-cheek {
+            position: absolute;
+            width: 8px;
+            height: 5px;
+            background: #ffb7b2;
+            border-radius: 50%;
+            top: 24px;
+            opacity: 0.8;
+        }
+        .bunny-cheek.left { left: 7px; }
+        .bunny-cheek.right { right: 7px; }
+
+        .bunny-nose {
+            position: absolute;
+            width: 6px;
+            height: 4px;
+            background: #ff8b94;
+            border-radius: 50%;
+            top: 23px;
+            left: 21px;
+        }
+
+        @keyframes floatBunny {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .rabbit-speech {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-purple);
+            line-height: 1.4;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary-purple);
+            font-size: 26px;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            color: #7b6a93;
+            margin-bottom: 20px;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Login Screen */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 2px solid #d8bfe9;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-purple);
+        }
+
+        /* 3D Styled Buttons */
+        .btn {
+            background: linear-gradient(180deg, #ab7bd1, #8e5cb6);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 5px 0 #6f4294, 0 8px 15px rgba(155, 107, 192, 0.3);
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .btn:hover {
+            background: linear-gradient(180deg, #b588d9, #9664be);
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #6f4294, 0 3px 8px rgba(155, 107, 192, 0.3);
+        }
+
+        /* Question Meta & Progress */
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            color: #8c78a9;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .attempts-indicator {
+            font-size: 13px;
+            color: #b45309;
+            font-weight: 700;
+            margin-bottom: 14px;
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .task-card {
+            background: #faf5ff;
+            border: 2px solid #eddffc;
+            border-radius: 18px;
+            padding: 20px;
+            font-size: 16.5px;
+            line-height: 1.55;
+            margin-bottom: 20px;
+            font-weight: 700;
+            box-shadow: inset 0 2px 6px rgba(155, 107, 192, 0.06);
+        }
+
+        /* T/F Choice Buttons */
+        .choices-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .choice-btn {
+            background: white;
+            border: 3px solid #d8bfe9;
+            color: var(--primary-purple);
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #e1ccee;
+            transition: all 0.15s;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            background: #f3eafa;
+            border-color: var(--primary-purple);
+        }
+
+        .choice-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #e1ccee;
+        }
+
+        .choice-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.75;
+        }
+
+        .choice-btn.correct {
+            background: var(--success-green) !important;
+            border-color: #2b8a3e !important;
+            color: #1a4d2e !important;
+            box-shadow: 0 4px 0 #69db7c !important;
+            opacity: 1;
+        }
+
+        .choice-btn.incorrect {
+            background: var(--error-pink) !important;
+            border-color: #c92a2a !important;
+            color: #5c0606 !important;
+            box-shadow: 0 4px 0 #ffa8a8 !important;
+        }
+
+        /* Feedback Box */
+        .feedback-box {
+            padding: 15px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.45;
+            display: none;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.success {
+            background: #e6fcf5;
+            color: #087f5b;
+            border: 2px solid #96f2d7;
+        }
+
+        .feedback-box.error {
+            background: #fff5f5;
+            color: #c92a2a;
+            border: 2px solid #ffc9c9;
+        }
+
+        /* Leaderboard Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 20px 0;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eddffc;
+            color: var(--primary-purple);
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        tr:nth-child(even) {
+            background-color: #faf5ff;
+        }
+
+        tr.highlight-user {
+            background-color: #e3d0fc;
+            font-weight: bold;
+            color: #4a3b5c;
+        }
+
+        .score-summary {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--primary-purple);
+            background: #faf5ff;
+            padding: 15px;
+            border-radius: 16px;
+            border: 2px dashed #d8bfe9;
+            margin: 15px 0 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        
+        <!-- 3D Rabbit Mascot Header -->
+        <div class="rabbit-header">
+            <div class="bunny-3d" aria-hidden="true">
+                <div class="bunny-ear left"></div>
+                <div class="bunny-ear right"></div>
+                <div class="bunny-head">
+                    <div class="bunny-eye left"></div>
+                    <div class="bunny-eye right"></div>
+                    <div class="bunny-cheek left"></div>
+                    <div class="bunny-cheek right"></div>
+                    <div class="bunny-nose"></div>
+                </div>
+            </div>
+            <div class="rabbit-speech" id="rabbit-msg">Hi Form 5! Ready to practise SPM English grammar on Personal Relationships? Enter your username to hop in!</div>
+        </div>
+
+        <!-- SCREEN 1: LOGIN -->
+        <div id="screen-login" class="screen active">
+            <h1>Bunny's Grammar Quest</h1>
+            <p class="subtitle">Form 5 SPM Grammar • Topic: Personal Relationships • 30 Tasks</p>
+            
+            <div class="form-group">
+                <label for="username">Enter your Username:</label>
+                <input type="text" id="username" placeholder="e.g., Aisyah_5Bestari" autocomplete="off" />
+            </div>
+            
+            <button class="btn" onclick="startGame()">Start Game</button>
+        </div>
+
+        <!-- SCREEN 2: QUIZ / TASKS -->
+        <div id="screen-quiz" class="screen">
+            <div class="quiz-meta">
+                <span id="progress-indicator">Task 1 of 30</span>
+                <span id="score-indicator">Score: 0</span>
+            </div>
+
+            <div class="attempts-indicator" id="attempts-left-badge">Attempt 1 of 2</div>
+            
+            <div class="task-card" id="task-statement">
+                Loading task statement...
+            </div>
+
+            <div class="choices-grid">
+                <button class="choice-btn" id="btn-true" onclick="submitAnswer(true)">TRUE</button>
+                <button class="choice-btn" id="btn-false" onclick="submitAnswer(false)">FALSE</button>
+            </div>
+
+            <div class="feedback-box" id="feedback-box"></div>
+
+            <button class="btn" id="next-btn" style="display: none;" onclick="nextQuestion()">Next Question</button>
+        </div>
+
+        <!-- SCREEN 3: RESULTS & LEADERBOARD -->
+        <div id="screen-results" class="screen">
+            <h1>Quest Completed!</h1>
+            <p class="subtitle">Great job completing all 30 Form 5 grammar tasks.</p>
+            
+            <div class="score-summary" id="final-score-text">Your Final Score: 0 / 30</div>
+
+            <h3 style="color: var(--primary-purple); margin-bottom: 5px; font-family: 'Fredoka One', cursive;">Overall User Ranking</h3>
+            <p class="subtitle" style="margin-bottom: 10px;">Your ranking compared with existing players:</p>
+
+            <div style="max-height: 230px; overflow-y: auto; border: 2px solid #eddffc; border-radius: 14px;">
+                <table id="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Username</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn" onclick="restartGame()" style="margin-top: 20px;">Play Again</button>
+        </div>
+
+    </div>
+
+    <script>
+        // 30 Refined Intermediate SPM True/False Questions
+        const questionsData = [
+            { statement: "\"My best friend, whom I have known since Form 1, trusts me with all her secrets.\" — The verb 'trusts' is in the correct present simple form.", answer: true, feedback: "'My best friend' is a singular subject, so the present simple verb takes an -s." },
+            { statement: "\"Yesterday, my younger brother apologize to me for breaking my earphones.\" — This sentence is grammatically correct.", answer: false, feedback: "The time marker 'Yesterday' requires the past simple tense (apologized)." },
+            { statement: "\"Neither my parents nor my sister are attending the school event this Friday.\" — This sentence follows proper subject-verb agreement rules.", answer: false, feedback: "With 'neither... nor', the verb agrees with the closer subject ('my sister'), so it should be 'is'." },
+            { statement: "\"While we were discussing the misunderstanding, our form teacher walked into the classroom.\" — The past continuous tense is used correctly here.", answer: true, feedback: "Past continuous ('were discussing') describes an ongoing past action interrupted by a shorter action." },
+            { statement: "\"If I knew you were upset yesterday, I would have called you right away.\" — This conditional sentence is grammatically correct.", answer: false, feedback: "To talk about an unreal past situation (third conditional), use the past perfect tense ('If I had known')." },
+            { statement: "\"She is the more patient person in our entire study group.\" — The adjective form 'more patient' is used correctly here.", answer: false, feedback: "Comparing one person to an entire group requires the superlative form ('most patient')." },
+            { statement: "\"Sarah avoids to talk about her personal problems in front of large crowds.\" — The verb form after 'avoids' is correct.", answer: false, feedback: "The verb 'avoid' is always followed by a gerund ('talking'), not an infinitive." },
+            { statement: "\"My classmates suggested organizing a farewell party for our class teacher.\" — The gerund is used correctly after 'suggested'.", answer: true, feedback: "'Suggest' is followed directly by an -ing verb ('organizing')." },
+            { statement: "\"A sincere apology was offered after the argument in class.\" — This passive voice sentence is grammatically correct.", answer: true, feedback: "The singular subject ('A sincere apology') matches the singular past passive verb ('was offered')." },
+            { statement: "\"Each of my close friends have a different way of supporting me during exam week.\" — This sentence has correct subject-verb agreement.", answer: false, feedback: "'Each' is singular and requires the singular verb 'has'." },
+            { statement: "\"I really look forward to meet your cousins during the school holidays.\" — This sentence is grammatically correct.", answer: false, feedback: "'Look forward to' must be followed by a gerund ('meeting')." },
+            { statement: "\"Despite he was tired, Aiman stayed up to help his brother with his homework.\" — The word 'Despite' is used correctly here.", answer: false, feedback: "'Despite' cannot be followed by a full clause ('he was tired'). Use 'Although' or 'Despite being tired'." },
+            { statement: "\"My older sister is much more outgoing than I am.\" — This comparative structure is grammatically correct.", answer: true, feedback: "Long adjectives like 'outgoing' use 'more' to form comparisons." },
+            { statement: "\"Unless you communicate openly with your friends, misunderstandings will happen.\" — This first conditional sentence is grammatically correct.", answer: true, feedback: "'Unless' is followed by the present simple tense ('communicate') for real future situations." },
+            { statement: "\"Whose notebook was left on the canteen table after recess?\" — The word 'Whose' is used correctly here.", answer: true, feedback: "'Whose' asks about ownership (do not confuse it with 'Who's', meaning 'Who is')." },
+            { statement: "\"My parents reminded me that I must be home before 9:00 PM.\" — The modal verb 'must' is used correctly here.", answer: true, feedback: "Modal verbs like 'must' are followed by the base form of the verb ('be')." },
+            { statement: "\"We have been best friends since five years.\" — The preposition 'since' is used correctly here.", answer: false, feedback: "Use 'for' with a period of time ('for five years'), and 'since' with a specific starting point ('since 2021')." },
+            { statement: "\"In reported speech, 'I will always support you,' changes to 'She promised that she would always support me.'\" — This sentence is grammatically correct.", answer: true, feedback: "In reported speech, 'will' shifts to 'would' after a past reporting verb ('promised')." },
+            { statement: "\"My brother and I get along well even though we have different hobbies.\" — The phrasal verb 'get along' is used correctly here.", answer: true, feedback: "'Get along' means to have a friendly relationship with someone." },
+            { statement: "\"Living in a hostel taught me to get used to share a room with three roommates.\" — This sentence is grammatically correct.", answer: false, feedback: "'Get used to' is followed by a gerund ('sharing')." },
+            { statement: "\"If I were you, I would talk to the school counsellor about the issue.\" — Using 'were' after 'I' is grammatically correct here.", answer: true, feedback: "In second conditional advice sentences, 'If I were you' is the standard form." },
+            { statement: "\"The girl which helped me carry my books is my new neighbour.\" — The relative pronoun 'which' is used correctly here.", answer: false, feedback: "Use 'who' (or 'that') when referring to people, not 'which'." },
+            { statement: "\"You shouldn't blame yourself for the mistake; it wasn't your fault.\" — The reflexive pronoun 'yourself' is used correctly here.", answer: true, feedback: "'Yourself' matches the subject 'You'." },
+            { statement: "\"By next year, we have studied together in the same class for five years.\" — The tense used here is correct for an action completed by a future time.", answer: false, feedback: "For an action continuing up to a future point ('By next year'), use the future perfect tense ('will have studied')." },
+            { statement: "\"I wish I have more free time to spend with my grandparents this weekend.\" — This sentence is grammatically correct.", answer: false, feedback: "Wishes about the present use the past simple tense ('I wish I had')." },
+            { statement: "\"They didn't invite us to the gathering, did they?\" — The question tag 'did' is grammatically correct.", answer: true, feedback: "A negative past simple statement ('didn't invite') takes a positive past simple tag ('did they?')." },
+            { statement: "\"Neither of the two brothers were willing to say sorry first.\" — In formal SPM grammar, the plural verb 'were' is correct after 'Neither of'.", answer: false, feedback: "In formal grammar, 'Neither of' takes a singular verb ('was')." },
+            { statement: "\"Despite of our different personalities, we work well together as a team.\" — The phrase 'Despite of' is grammatically correct.", answer: false, feedback: "Never use 'of' after 'Despite' (use 'Despite our different personalities' or 'In spite of our different personalities')." },
+            { statement: "\"She is very good in listening to her friends' problems without judging them.\" — The preposition 'in' is used correctly after 'good'.", answer: false, feedback: "The correct collocation is 'good at' ('good at listening')." },
+            { statement: "\"A good friend is someone who always stands by you during difficult times.\" — The relative pronoun 'who' is used correctly here.", answer: true, feedback: "'Who' refers to a person ('someone') and acts as the subject of the verb 'stands'." }
+        ];
+
+        let currentUser = "";
+        let currentIndex = 0;
+        let score = 0;
+        let currentAttempts = 1; // 2 attempts allowed per question
+        
+        const rabbitMessages = [
+            "Read the underlined or highlighted grammar focus carefully before clicking!",
+            "You have 2 attempts per question—use your second try wisely if needed!",
+            "Great progress! Keep practising for your SPM Paper 1.",
+            "Remember: subject-verb agreement and tenses are key in SPM!"
+        ];
+
+        // Existing users stored in localStorage so rankings persist across browser sessions
+        const defaultLeaderboard = [
+            { name: "Nurul_5Amanah", score: 28 },
+            { name: "Darren_Lim", score: 26 },
+            { name: "Kavita_R", score: 24 },
+            { name: "Haziq_SPM", score: 21 },
+            { name: "MeiLing_05", score: 18 }
+        ];
+
+        function getLeaderboard() {
+            const saved = localStorage.getItem("bunny_grammar_leaderboard");
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            localStorage.setItem("bunny_grammar_leaderboard", JSON.stringify(defaultLeaderboard));
+            return [...defaultLeaderboard];
+        }
+
+        function saveToLeaderboard(name, finalScore) {
+            const board = getLeaderboard();
+            board.push({ name: name, score: finalScore });
+            board.sort((a, b) => b.score - a.score);
+            localStorage.setItem("bunny_grammar_leaderboard", JSON.stringify(board));
+            return board;
+        }
+
+        function startGame() {
+            const usernameInput = document.getElementById("username").value.trim();
+            if (!usernameInput) {
+                alert("Please enter your username first!");
+                return;
+            }
+            currentUser = usernameInput;
+            currentIndex = 0;
+            score = 0;
+            
+            document.getElementById("screen-login").classList.remove("active");
+            document.getElementById("screen-quiz").classList.add("active");
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            currentAttempts = 1;
+            const q = questionsData[currentIndex];
+            
+            document.getElementById("progress-indicator").innerText = `Task ${currentIndex + 1} of ${questionsData.length}`;
+            document.getElementById("score-indicator").innerText = `Score: ${score}`;
+            document.getElementById("attempts-left-badge").innerText = `Attempt 1 of 2`;
+            document.getElementById("task-statement").innerText = q.statement;
+            
+            const btnTrue = document.getElementById("btn-true");
+            const btnFalse = document.getElementById("btn-false");
+            btnTrue.disabled = false;
+            btnFalse.disabled = false;
+            btnTrue.className = "choice-btn";
+            btnFalse.className = "choice-btn";
+
+            const fb = document.getElementById("feedback-box");
+            fb.className = "feedback-box";
+            fb.innerText = "";
+            document.getElementById("next-btn").style.display = "none";
+
+            document.getElementById("rabbit-msg").innerText = rabbitMessages[currentIndex % rabbitMessages.length];
+        }
+
+        function submitAnswer(playerChoice) {
+            const q = questionsData[currentIndex];
+            const fb = document.getElementById("feedback-box");
+            const btnTrue = document.getElementById("btn-true");
+            const btnFalse = document.getElementById("btn-false");
+            const clickedBtn = playerChoice ? btnTrue : btnFalse;
+
+            if (playerChoice === q.answer) {
+                // Correct Answer
+                score += 1;
+                document.getElementById("score-indicator").innerText = `Score: ${score}`;
+                
+                fb.className = "feedback-box show success";
+                fb.innerHTML = `<strong>Correct!</strong> ${q.feedback}`;
+
+                btnTrue.disabled = true;
+                btnFalse.disabled = true;
+                clickedBtn.classList.add("correct");
+
+                document.getElementById("next-btn").style.display = "block";
+                document.getElementById("rabbit-msg").innerText = "Awesome job! Click 'Next Question' to continue.";
+            } else {
+                // Incorrect Answer
+                if (currentAttempts === 1) {
+                    // Use 1st attempt -> unlock 2nd attempt
+                    currentAttempts = 2;
+                    document.getElementById("attempts-left-badge").innerText = `Attempt 2 of 2 (Last Chance!)`;
+                    clickedBtn.disabled = true;
+                    clickedBtn.classList.add("incorrect");
+                    
+                    fb.className = "feedback-box show error";
+                    fb.innerHTML = `<strong>Not quite!</strong> You have <strong>1 attempt left</strong> before moving to the next question. Try the other option!`;
+                    document.getElementById("rabbit-msg").innerText = "Oops! Don't worry, you still have 1 more attempt left.";
+                } else {
+                    // Failed 2nd attempt -> reveal answer & allow moving to next question
+                    fb.className = "feedback-box show error";
+                    fb.innerHTML = `<strong>Incorrect.</strong> Out of attempts! The correct answer is <strong>${q.answer ? "TRUE" : "FALSE"}</strong>.<br>${q.feedback}`;
+
+                    btnTrue.disabled = true;
+                    btnFalse.disabled = true;
+
+                    if (q.answer) {
+                        btnTrue.classList.add("correct");
+                        btnFalse.classList.add("incorrect");
+                    } else {
+                        btnFalse.classList.add("correct");
+                        btnTrue.classList.add("incorrect");
+                    }
+
+                    document.getElementById("next-btn").style.display = "block";
+                    document.getElementById("rabbit-msg").innerText = "Check the grammar tip above, then click 'Next Question'!";
+                }
+            }
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < questionsData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById("screen-quiz").classList.remove("active");
+            document.getElementById("screen-results").classList.add("active");
+            
+            document.getElementById("final-score-text").innerText = `Your Final Score: ${score} / ${questionsData.length}`;
+            document.getElementById("rabbit-msg").innerText = `Well done, ${currentUser}! Check out your rank on the leaderboard below.`;
+
+            const updatedBoard = saveToLeaderboard(currentUser, score);
+
+            const tbody = document.getElementById("leaderboard-body");
+            tbody.innerHTML = "";
+
+            let highlighted = false;
+            updatedBoard.forEach((entry, idx) => {
+                const tr = document.createElement("tr");
+                if (!highlighted && entry.name === currentUser && entry.score === score) {
+                    tr.classList.add("highlight-user");
+                    highlighted = true;
+                }
+                tr.innerHTML = `<td>#${idx + 1}</td><td>${entry.name}</td><td>${entry.score} / 30</td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function restartGame() {
+            document.getElementById("screen-results").classList.remove("active");
+            document.getElementById("screen-login").classList.add("active");
+            document.getElementById("username").value = "";
+            document.getElementById("rabbit-msg").innerText = "Welcome back! Enter a username to start a new round.";
+        }
+    </script>
+</body>
+</html>
